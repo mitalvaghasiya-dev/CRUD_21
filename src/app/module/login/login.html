@@ -1,0 +1,68 @@
+<section class="login-page min-vh-100 d-flex align-items-center justify-content-center p-3">
+    <div class="card login-card shadow">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <h3 class="mb-2">Login</h3>
+                <p class="text-muted mb-0">Please login to your account</p>
+            </div>
+
+            <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" class="form-control" type="email" placeholder="Enter email"
+                        formControlName="email" [class.is-invalid]="submitted && field.email.invalid">
+
+                    @if (submitted && field.email.invalid) {
+                    <div class="invalid-feedback d-block">
+                        @if (field.email.errors?.['required']) {
+                        <div>Email is required</div>
+                        }
+
+                        @if (field.email.errors?.['email']) {
+                        <div>Please enter valid email</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="password-box">
+                        <input id="password" class="form-control" [type]="showPassword ? 'text' : 'password'"
+                            placeholder="Enter password" formControlName="password"
+                            [class.is-invalid]="submitted && field.password.invalid">
+
+                        <button class="password-icon" type="button" (click)="togglePassword()">
+                            @if (showPassword) {
+                            <i class="fa-solid fa-eye-slash fa-fw"></i>
+                            } @else {
+                            <i class="fa-solid fa-eye fa-fw"></i>
+                            }
+                        </button>
+                    </div>
+
+                    @if (submitted && field.password.invalid) {
+                    <div class="invalid-feedback d-block">
+                        @if (field.password.errors?.['required']) {
+                        <div>Password is required</div>
+                        }
+
+                        @if (field.password.errors?.['minlength']) {
+                        <div>Minimum 6 characters required</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Login
+                </button>
+            </form>
+
+            <p class="text-center text-muted mt-3 mb-0">
+                Do not have an account?
+                <a routerLink="/register">Register</a>
+            </p>
+        </div>
+    </div>
+</section>

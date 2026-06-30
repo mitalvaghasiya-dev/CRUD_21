@@ -1,0 +1,116 @@
+<section class="register-page min-vh-100 d-flex align-items-center justify-content-center p-3">
+    <div class="card register-card shadow">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <h3 class="mb-2">Registration</h3>
+                <p class="text-muted mb-0">Create your account</p>
+            </div>
+
+            <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input id="name" class="form-control" type="text" placeholder="Enter name" formControlName="name"
+                        [class.is-invalid]="submitted && field.name.invalid">
+
+                    @if (submitted && field.name.invalid) {
+                    <div class="invalid-feedback d-block">
+                        @if (field.name.errors?.['required']) {
+                        <div>Name is required</div>
+                        }
+
+                        @if (field.name.errors?.['minlength']) {
+                        <div>Minimum 3 characters required</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" class="form-control" type="email" placeholder="Enter email"
+                        formControlName="email" [class.is-invalid]="submitted && field.email.invalid">
+
+                    @if (submitted && field.email.invalid) {
+                    <div class="invalid-feedback d-block">
+                        @if (field.email.errors?.['required']) {
+                        <div>Email is required</div>
+                        }
+
+                        @if (field.email.errors?.['email']) {
+                        <div>Please enter valid email</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="password-box">
+                        <input id="password" class="form-control" [type]="showPassword ? 'text' : 'password'"
+                            placeholder="Enter password" formControlName="password"
+                            [class.is-invalid]="submitted && field.password.invalid">
+
+                        <button class="password-icon" type="button" (click)="togglePassword()">
+                            @if (showPassword) {
+                            <i class="fa-solid fa-eye-slash "></i>
+                            } @else {
+                            <i class="fa-solid fa-eye "></i>
+                            }
+                        </button>
+                    </div>
+
+                    @if (submitted && field.password.invalid) {
+                    <div class="invalid-feedback d-block">
+                        @if (field.password.errors?.['required']) {
+                        <div>Password is required</div>
+                        }
+
+                        @if (field.password.errors?.['minlength']) {
+                        <div>Minimum 6 characters required</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <div class="password-box">
+                        <input id="confirmPassword" class="form-control"
+                            [type]="showConfirmPassword ? 'text' : 'password'" placeholder="Enter confirm password"
+                            formControlName="confirmPassword"
+                            [class.is-invalid]="submitted && field.confirmPassword.invalid">
+
+                        <button class="password-icon" type="button" (click)="toggleConfirmPassword()">
+                            @if (showConfirmPassword) {
+                            <i class="fa-solid fa-eye-slash fa-fw"></i>
+                            } @else {
+                            <i class="fa-solid fa-eye fa-fw"></i>
+                            }
+                        </button>
+                    </div>
+
+                    @if (submitted && field.confirmPassword.invalid) {
+                    <div class="invalid-feedback d-block">
+                        @if (field.confirmPassword.errors?.['required']) {
+                        <div>Confirm password is required</div>
+                        }
+
+                        @if (field.confirmPassword.errors?.['passwordMismatch']) {
+                        <div>Password and confirm password must be same</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Register
+                </button>
+            </form>
+
+            <p class="text-center text-muted mt-3 mb-0">
+                Already have an account?
+                <a routerLink="/login">Login</a>
+            </p>
+        </div>
+    </div>
+</section>

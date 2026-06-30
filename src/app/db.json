@@ -1,0 +1,28 @@
+{
+  "user": [
+    {
+      "name": "BBBB",
+      "department": "Marketing",
+      "joiningDate": "2026-06-04",
+      "gender": "Female",
+      "isActive": true,
+      "id": "u0sqIMV2_J8"
+    },
+    {
+      "name": "abc",
+      "department": "Sales",
+      "joiningDate": "2026-06-18",
+      "gender": "Male",
+      "isActive": false,
+      "id": "XTfV15vMgV0"
+    }
+  ],
+  "authUsers": [
+    {
+      "name": "xyz",
+      "email": "xyz@gmail.com",
+      "password": "abc@1234",
+      "id": "Cw4uK2ZMshM"
+    }
+  ]
+}

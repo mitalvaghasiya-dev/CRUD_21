@@ -1,0 +1,25 @@
+@import '../node_modules/@fortawesome/fontawesome-free/css/all.min.css';
+@import '../node_modules/ngx-toastr/toastr.css';
+
+.password-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: #8f9aa3;
+  transform: translateY(-50%);
+}
+
+.password-box {
+  position: relative;
+
+  .form-control {
+    padding-right: 42px;
+  }
+
+  .form-control.is-invalid {
+    background-image: none;
+    padding-right: 42px;
+  }
+}

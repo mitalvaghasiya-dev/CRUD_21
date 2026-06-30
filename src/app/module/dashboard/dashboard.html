@@ -1,0 +1,225 @@
+<section class="dashboard-page min-vh-100 bg-light">
+    <nav class="navbar navbar-light bg-white shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">Dashboard</span>
+            <button class="btn btn-outline-danger btn-sm" type="button" (click)="logout()">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <button class="btn btn-primary" type="button" (click)="openForm()">
+                Add User
+            </button>
+        </div>
+
+        @if (showForm()) {
+        <div class="modal fade show d-block" tabindex="-1">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            @if (editId()) {
+                            Update User
+                            } @else {
+                            Add User
+                            }
+                        </h5>
+                        <button class="btn-close" type="button" (click)="closeForm()"></button>
+                    </div>
+
+                    <form [formGroup]="userForm" (ngSubmit)="saveUser()" novalidate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input id="name" class="form-control" type="text" placeholder="Enter name"
+                                        formControlName="name" [class.is-invalid]="submitted() && field.name.invalid">
+
+                                    @if (submitted() && field.name.invalid) {
+                                    <div class="invalid-feedback d-block">
+                                        @if (field.name.errors?.['required']) {
+                                        <div>Name is required</div>
+                                        }
+
+                                        @if (field.name.errors?.['minlength']) {
+                                        <div>Minimum 3 characters required</div>
+                                        }
+                                    </div>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="department" class="form-label">Department</label>
+                                    <select id="department" class="form-select" formControlName="department"
+                                        [class.is-invalid]="submitted() && field.department.invalid">
+                                        <option value="">Select department</option>
+                                        @for (department of departments; track department) {
+                                        <option [value]="department">{{ department }}</option>
+                                        }
+                                    </select>
+
+                                    @if (submitted() && field.department.invalid) {
+                                    <div class="invalid-feedback d-block">
+                                        Department is required
+                                    </div>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="joiningDate" class="form-label">Joining Date</label>
+                                    <input id="joiningDate" class="form-control" type="date"
+                                        formControlName="joiningDate"
+                                        [class.is-invalid]="submitted() && field.joiningDate.invalid">
+
+                                    @if (submitted() && field.joiningDate.invalid) {
+                                    <div class="invalid-feedback d-block">
+                                        Joining date is required
+                                    </div>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label d-block">Gender</label>
+                                    <div class="form-check form-check-inline">
+                                        <input id="male" class="form-check-input" type="radio" value="Male"
+                                            formControlName="gender">
+                                        <label for="male" class="form-check-label">Male</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input id="female" class="form-check-input" type="radio" value="Female"
+                                            formControlName="gender">
+                                        <label for="female" class="form-check-label">Female</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label d-block">Status</label>
+                                    <div class="form-check">
+                                        <input id="isActive" class="form-check-input" type="checkbox"
+                                            formControlName="isActive">
+                                        <label for="isActive" class="form-check-label">
+                                            Active
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">Unchecked means inactive</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" type="button" (click)="closeForm()">
+                                Cancel
+                            </button>
+                            <button class="btn btn-primary" type="submit">
+                                @if (editId()) {
+                                Update
+                                } @else {
+                                Save
+                                }
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="modal-backdrop fade show"></div>
+        }
+
+        <div class="card table-card border-0">
+            <div class="card-body p-0">
+                <div class="table-title">
+                    <div>
+                        <h5 class="mb-1">Employee Table</h5>
+                    </div>
+                    <div class="table-actions">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input class="form-control" type="search" placeholder="Search..." [value]="searchText()"
+                                (input)="onSearch($event)">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0 user-table">
+                        <thead>
+                            <tr>
+                                <th class="id-col">SR</th>
+                                <th>NAME</th>
+                                <th>DEPARTMENT</th>
+                                <th>JOINING DATE</th>
+                                <th>GENDER</th>
+                                <th>STATUS</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (user of paginatedUsers(); track user.id; let i = $index) {
+                            <tr>
+                                <td class="id-col">
+                                    {{ (currentPage() - 1) * pageSize + i + 1 }}
+                                </td>
+                                <td class="fw-semibold">{{ user.name }}</td>
+                                <td>{{ user.department || '-' }}</td>
+                                <td>{{ user.joiningDate ? (user.joiningDate | date: 'dd/MM/yyyy') : '-' }}</td>
+                                <td>{{ user.gender || '-' }}</td>
+                                <td>
+                                    @if (user.isActive) {
+                                    <span class="status status-active">Active</span>
+                                    } @else {
+                                    <span class="status status-inactive">Inactive</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-edit me-2" type="button" (click)="editUser(user)">
+                                        <i class="fa-solid fa-pen-to-square me-1"></i>
+                                        Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-delete" type="button" (click)="deleteUser(user.id)">
+                                        <i class="fa-solid fa-trash me-1"></i>
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    No records found
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-bar">
+                    <div class="text-muted small">
+                        Page {{ currentPage() }} of {{ totalPages() }}
+                    </div>
+
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-secondary" type="button" (click)="previousPage()"
+                            [disabled]="currentPage() === 1">
+                            Prev
+                        </button>
+
+                        @for (page of pages(); track page) {
+                        <button class="btn" type="button" [class.btn-primary]="currentPage() === page"
+                            [class.btn-outline-secondary]="currentPage() !== page" (click)="goToPage(page)">
+                            {{ page }}
+                        </button>
+                        }
+
+                        <button class="btn btn-outline-secondary" type="button" (click)="nextPage()"
+                            [disabled]="currentPage() === totalPages()">
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
